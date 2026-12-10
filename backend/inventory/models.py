@@ -42,7 +42,7 @@ class Product(models.Model):
         return f'{self.name} ({self.sku})'
 
     @property
-    def total_available(self):
+    def stock_available(self):
         return self.batches.aggregate(
             total=models.Sum('quantity_available')
         )['total'] or 0
