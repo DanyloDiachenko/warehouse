@@ -1,0 +1,2164 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$RkRQUDB3WWRzRXdDYzYxNFFYZ1BMcw$9BgAXXxGOslYxB203D3UGiZCsHOu76R9WLumDZ1rE28",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@warehouse.local",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-10T16:54:59.682Z",
+    "role": "manager",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$TmxiUkgzVDBYdW9WZ3FnbXpubUdjdQ$uMareyPZaeteJi22GLgkevacOYIAtdjlKTAw9cc5APM",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "komirnyk1",
+    "first_name": "Петро",
+    "last_name": "Іваненко",
+    "email": "komirnyk1@warehouse.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T19:09:32.009Z",
+    "role": "storekeeper",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$clRjdEdBNEhjNDVqTDYwNU1KdllwYg$snKGyujas2KA4eAZlnqOEMUDH8vzuP8g+If1IT4PMQY",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "komirnyk2",
+    "first_name": "Марія",
+    "last_name": "Сидоренко",
+    "email": "komirnyk2@warehouse.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T19:09:32.049Z",
+    "role": "storekeeper",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$MmFVdnNLZ0VFWnJGaTljSXcxcDVBbg$M3rp2LkoRom0oXPGyBcHPinP44hMzplYbbP0WFlFCww",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "komirnyk3",
+    "first_name": "Ігор",
+    "last_name": "Мельник",
+    "email": "komirnyk3@warehouse.local",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-12-10T19:09:32.079Z",
+    "role": "storekeeper",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$TncxVVRzRkxpU2tSRlhhVWRiZGY4bw$bowCu3WUHLY8hl4TccpHNL867/fkA+nBrByJ8txPGbw",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager2",
+    "first_name": "Андрій",
+    "last_name": "Бондаренко",
+    "email": "manager2@warehouse.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-10T19:09:32.106Z",
+    "role": "manager",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "login",
+    "entity_type": "",
+    "entity_id": null,
+    "details": {},
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T16:55:21.880Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "login",
+    "entity_type": "",
+    "entity_id": null,
+    "details": {},
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T16:55:22.008Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "login",
+    "entity_type": "",
+    "entity_id": null,
+    "details": {},
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T18:02:25.794Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "product_created",
+    "entity_type": "Product",
+    "entity_id": 1,
+    "details": {
+      "sku": "1231",
+      "name": "123123"
+    },
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T19:07:17.749Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 1,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210190959-1",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:09:59.339Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "manager2"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 2,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210190959-2",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:09:59.345Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "komirnyk2"
+    ],
+    "action": "item_picked",
+    "entity_type": "OrderItem",
+    "entity_id": 3,
+    "details": {
+      "order": "ORD-20261210190959-2",
+      "quantity": 1
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:09:59.348Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 3,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210190959-3",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:09:59.351Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 4,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210191004-1",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.294Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "manager2"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 5,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210191004-2",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.300Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 11,
+  "fields": {
+    "user": [
+      "komirnyk2"
+    ],
+    "action": "item_picked",
+    "entity_type": "OrderItem",
+    "entity_id": 9,
+    "details": {
+      "order": "ORD-20261210191004-2",
+      "quantity": 1
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.303Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 12,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 6,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210191004-3",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.306Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 13,
+  "fields": {
+    "user": [
+      "komirnyk1"
+    ],
+    "action": "item_picked",
+    "entity_type": "OrderItem",
+    "entity_id": 11,
+    "details": {
+      "order": "ORD-20261210191004-3",
+      "quantity": 2
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.309Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 14,
+  "fields": {
+    "user": [
+      "komirnyk1"
+    ],
+    "action": "item_picked",
+    "entity_type": "OrderItem",
+    "entity_id": 12,
+    "details": {
+      "order": "ORD-20261210191004-3",
+      "quantity": 4
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.311Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 15,
+  "fields": {
+    "user": [
+      "komirnyk1"
+    ],
+    "action": "order_shipped",
+    "entity_type": "Order",
+    "entity_id": 6,
+    "details": {
+      "number": "ORD-20261210191004-3"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.313Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 16,
+  "fields": {
+    "user": [
+      "manager2"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 7,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210191004-4",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.316Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 17,
+  "fields": {
+    "user": [
+      "manager2"
+    ],
+    "action": "order_status_changed",
+    "entity_type": "Order",
+    "entity_id": 7,
+    "details": {
+      "number": "ORD-20261210191004-4",
+      "new_status": "cancelled"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.321Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 18,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 8,
+    "details": {
+      "items": 2,
+      "number": "ORD-20261210191004-5",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.324Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 19,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "order_created",
+    "entity_type": "Order",
+    "entity_id": 9,
+    "details": {
+      "items": 1,
+      "number": "ORD-20261210191004-6",
+      "status": "reserved"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.327Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 20,
+  "fields": {
+    "user": [
+      "komirnyk1"
+    ],
+    "action": "item_picked",
+    "entity_type": "OrderItem",
+    "entity_id": 17,
+    "details": {
+      "order": "ORD-20261210191004-6",
+      "quantity": 2
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.329Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 21,
+  "fields": {
+    "user": [
+      "komirnyk1"
+    ],
+    "action": "order_shipped",
+    "entity_type": "Order",
+    "entity_id": 9,
+    "details": {
+      "number": "ORD-20261210191004-6"
+    },
+    "ip_address": null,
+    "created_at": "2026-12-10T19:10:04.331Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 22,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "user_unblocked",
+    "entity_type": "User",
+    "entity_id": 4,
+    "details": {
+      "changes": {
+        "is_active": true
+      }
+    },
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T19:11:14.925Z"
+  }
+},
+{
+  "model": "accounts.auditlog",
+  "pk": 23,
+  "fields": {
+    "user": [
+      "admin"
+    ],
+    "action": "user_blocked",
+    "entity_type": "User",
+    "entity_id": 4,
+    "details": {
+      "changes": {
+        "is_active": false
+      }
+    },
+    "ip_address": "192.168.65.1",
+    "created_at": "2026-12-10T19:11:15.857Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 2,
+  "fields": {
+    "name": "Периферія",
+    "description": "Клавіатури, миші, килимки, гарнітури",
+    "created_at": "2026-12-10T19:09:32.140Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 3,
+  "fields": {
+    "name": "Монітори",
+    "description": "Офісні, дизайнерські та ігрові монітори",
+    "created_at": "2026-12-10T19:09:32.141Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 4,
+  "fields": {
+    "name": "Мережеве обладнання",
+    "description": "Роутери, комутатори, точки доступу",
+    "created_at": "2026-12-10T19:09:32.142Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 5,
+  "fields": {
+    "name": "Ноутбуки та ПК",
+    "description": "Робочі станції, ноутбуки, неттопи",
+    "created_at": "2026-12-10T19:09:32.142Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 6,
+  "fields": {
+    "name": "Комплектуючі",
+    "description": "SSD, оперативна памʼять, блоки живлення",
+    "created_at": "2026-12-10T19:09:32.142Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 7,
+  "fields": {
+    "name": "Офісна техніка",
+    "description": "Принтери, сканери, БФП, ДБЖ",
+    "created_at": "2026-12-10T19:09:32.143Z"
+  }
+},
+{
+  "model": "inventory.category",
+  "pk": 8,
+  "fields": {
+    "name": "Кабелі та перехідники",
+    "description": "HDMI, DisplayPort, USB-C, патч-корди",
+    "created_at": "2026-12-10T19:09:32.143Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 2,
+  "fields": {
+    "name": "Клавіатура Logitech K120",
+    "sku": "KB-LOG-120",
+    "barcode": "4820000001011",
+    "category": 2,
+    "min_stock": 10,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.183Z",
+    "updated_at": "2026-12-10T19:09:47.183Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 3,
+  "fields": {
+    "name": "Мишка Logitech B100",
+    "sku": "MS-LOG-100",
+    "barcode": "4820000001028",
+    "category": 2,
+    "min_stock": 10,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.189Z",
+    "updated_at": "2026-12-10T19:09:47.189Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 4,
+  "fields": {
+    "name": "Гарнітура HyperX Cloud II",
+    "sku": "HS-HYP-CL2",
+    "barcode": "4820000001035",
+    "category": 2,
+    "min_stock": 5,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.191Z",
+    "updated_at": "2026-12-10T19:09:47.191Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 5,
+  "fields": {
+    "name": "Килимок SteelSeries QcK",
+    "sku": "MP-STS-QCK",
+    "barcode": "4820000001042",
+    "category": 2,
+    "min_stock": 8,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.192Z",
+    "updated_at": "2026-12-10T19:09:47.192Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 6,
+  "fields": {
+    "name": "Монітор Dell 24\" P2422H",
+    "sku": "MN-DEL-2422",
+    "barcode": "4820000002018",
+    "category": 3,
+    "min_stock": 5,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.192Z",
+    "updated_at": "2026-12-10T19:09:47.192Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 7,
+  "fields": {
+    "name": "Монітор LG UltraGear 27\"",
+    "sku": "MN-LG-27GN",
+    "barcode": "4820000002025",
+    "category": 3,
+    "min_stock": 4,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.195Z",
+    "updated_at": "2026-12-10T19:09:47.195Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 8,
+  "fields": {
+    "name": "Монітор Samsung Odyssey G5",
+    "sku": "MN-SAM-G5",
+    "barcode": "4820000002032",
+    "category": 3,
+    "min_stock": 3,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.195Z",
+    "updated_at": "2026-12-10T19:09:47.195Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 9,
+  "fields": {
+    "name": "Роутер MikroTik hAP ac2",
+    "sku": "NW-MIK-AC2",
+    "barcode": "4820000003015",
+    "category": 4,
+    "min_stock": 6,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.196Z",
+    "updated_at": "2026-12-10T19:09:47.196Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 10,
+  "fields": {
+    "name": "Комутатор TP-Link TL-SG108",
+    "sku": "NW-TPL-108",
+    "barcode": "4820000003022",
+    "category": 4,
+    "min_stock": 5,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.197Z",
+    "updated_at": "2026-12-10T19:09:47.197Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 11,
+  "fields": {
+    "name": "Точка доступу Ubiquiti U6+",
+    "sku": "NW-UBQ-U6P",
+    "barcode": "4820000003039",
+    "category": 4,
+    "min_stock": 4,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.199Z",
+    "updated_at": "2026-12-10T19:09:47.199Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 12,
+  "fields": {
+    "name": "Ноутбук Lenovo ThinkPad E14",
+    "sku": "NB-LEN-E14",
+    "barcode": "4820000004012",
+    "category": 5,
+    "min_stock": 3,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.200Z",
+    "updated_at": "2026-12-10T19:09:47.200Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 13,
+  "fields": {
+    "name": "Ноутбук Apple MacBook Air M2",
+    "sku": "NB-APL-M2",
+    "barcode": "4820000004029",
+    "category": 5,
+    "min_stock": 2,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.201Z",
+    "updated_at": "2026-12-10T19:09:47.201Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 14,
+  "fields": {
+    "name": "Неттоп ASUS ExpertCenter",
+    "sku": "PC-ASU-EXP",
+    "barcode": "4820000004036",
+    "category": 5,
+    "min_stock": 3,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.202Z",
+    "updated_at": "2026-12-10T19:09:47.202Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 15,
+  "fields": {
+    "name": "SSD Samsung 980 PRO 1TB",
+    "sku": "CM-SAM-980P",
+    "barcode": "4820000005019",
+    "category": 6,
+    "min_stock": 10,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.202Z",
+    "updated_at": "2026-12-10T19:09:47.202Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 16,
+  "fields": {
+    "name": "ОЗП Kingston Fury 16GB DDR4",
+    "sku": "CM-KNG-16G",
+    "barcode": "4820000005026",
+    "category": 6,
+    "min_stock": 8,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.204Z",
+    "updated_at": "2026-12-10T19:09:47.204Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 17,
+  "fields": {
+    "name": "Блок живлення be quiet! 650W",
+    "sku": "CM-BQT-650",
+    "barcode": "4820000005033",
+    "category": 6,
+    "min_stock": 4,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.206Z",
+    "updated_at": "2026-12-10T19:09:47.206Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 18,
+  "fields": {
+    "name": "БФП HP LaserJet M141w",
+    "sku": "OF-HP-M141",
+    "barcode": "4820000006016",
+    "category": 7,
+    "min_stock": 3,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.207Z",
+    "updated_at": "2026-12-10T19:09:47.207Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 19,
+  "fields": {
+    "name": "ДБЖ APC Back-UPS 650VA",
+    "sku": "OF-APC-650",
+    "barcode": "4820000006023",
+    "category": 7,
+    "min_stock": 4,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.209Z",
+    "updated_at": "2026-12-10T19:09:47.209Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 20,
+  "fields": {
+    "name": "Кабель HDMI 2.1 2m",
+    "sku": "CB-HDM-2M",
+    "barcode": "4820000007013",
+    "category": 8,
+    "min_stock": 20,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.210Z",
+    "updated_at": "2026-12-10T19:09:47.210Z"
+  }
+},
+{
+  "model": "inventory.product",
+  "pk": 21,
+  "fields": {
+    "name": "Патч-корд Cat6 3m",
+    "sku": "CB-ETH-3M",
+    "barcode": "4820000007020",
+    "category": 8,
+    "min_stock": 30,
+    "is_archived": false,
+    "created_at": "2026-12-10T19:09:47.211Z",
+    "updated_at": "2026-12-10T19:09:47.211Z"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 1,
+  "fields": {
+    "product": 2,
+    "quantity_received": 20,
+    "quantity_available": 14,
+    "received_at": "2026-12-10T19:09:47.184Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 2,
+  "fields": {
+    "product": 2,
+    "quantity_received": 15,
+    "quantity_available": 15,
+    "received_at": "2026-12-10T19:09:47.188Z",
+    "received_by": [
+      "komirnyk2"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "quantity_received": 4,
+    "quantity_available": 4,
+    "received_at": "2026-12-10T19:09:47.190Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 4,
+  "fields": {
+    "product": 4,
+    "quantity_received": 12,
+    "quantity_available": 12,
+    "received_at": "2026-12-10T19:09:47.191Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 5,
+  "fields": {
+    "product": 6,
+    "quantity_received": 8,
+    "quantity_available": 4,
+    "received_at": "2026-12-10T19:09:47.192Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 6,
+  "fields": {
+    "product": 6,
+    "quantity_received": 4,
+    "quantity_available": 4,
+    "received_at": "2026-12-10T19:09:47.193Z",
+    "received_by": [
+      "komirnyk2"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 7,
+  "fields": {
+    "product": 7,
+    "quantity_received": 3,
+    "quantity_available": 3,
+    "received_at": "2026-12-10T19:09:47.195Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 8,
+  "fields": {
+    "product": 8,
+    "quantity_received": 7,
+    "quantity_available": 7,
+    "received_at": "2026-12-10T19:09:47.196Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 9,
+  "fields": {
+    "product": 9,
+    "quantity_received": 15,
+    "quantity_available": 11,
+    "received_at": "2026-12-10T19:09:47.197Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 10,
+  "fields": {
+    "product": 10,
+    "quantity_received": 2,
+    "quantity_available": 2,
+    "received_at": "2026-12-10T19:09:47.198Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 11,
+  "fields": {
+    "product": 11,
+    "quantity_received": 10,
+    "quantity_available": 10,
+    "received_at": "2026-12-10T19:09:47.199Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 12,
+  "fields": {
+    "product": 12,
+    "quantity_received": 6,
+    "quantity_available": 6,
+    "received_at": "2026-12-10T19:09:47.200Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 13,
+  "fields": {
+    "product": 13,
+    "quantity_received": 4,
+    "quantity_available": 3,
+    "received_at": "2026-12-10T19:09:47.201Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 14,
+  "fields": {
+    "product": 15,
+    "quantity_received": 25,
+    "quantity_available": 17,
+    "received_at": "2026-12-10T19:09:47.203Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 15,
+  "fields": {
+    "product": 15,
+    "quantity_received": 10,
+    "quantity_available": 10,
+    "received_at": "2026-12-10T19:09:47.203Z",
+    "received_by": [
+      "komirnyk2"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 16,
+  "fields": {
+    "product": 16,
+    "quantity_received": 6,
+    "quantity_available": 6,
+    "received_at": "2026-12-10T19:09:47.205Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 17,
+  "fields": {
+    "product": 17,
+    "quantity_received": 9,
+    "quantity_available": 7,
+    "received_at": "2026-12-10T19:09:47.206Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 18,
+  "fields": {
+    "product": 18,
+    "quantity_received": 5,
+    "quantity_available": 4,
+    "received_at": "2026-12-10T19:09:47.207Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 19,
+  "fields": {
+    "product": 19,
+    "quantity_received": 2,
+    "quantity_available": 2,
+    "received_at": "2026-12-10T19:09:47.209Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 20,
+  "fields": {
+    "product": 20,
+    "quantity_received": 50,
+    "quantity_available": 40,
+    "received_at": "2026-12-10T19:09:47.210Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 21,
+  "fields": {
+    "product": 21,
+    "quantity_received": 100,
+    "quantity_available": 80,
+    "received_at": "2026-12-10T19:09:47.211Z",
+    "received_by": [
+      "komirnyk1"
+    ]
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 1,
+  "fields": {
+    "product": 2,
+    "batch": 1,
+    "movement_type": "receipt",
+    "quantity": 20,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.186Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 2,
+  "fields": {
+    "product": 2,
+    "batch": 2,
+    "movement_type": "receipt",
+    "quantity": 15,
+    "reason": "",
+    "user": [
+      "komirnyk2"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.188Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "batch": 3,
+    "movement_type": "receipt",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.190Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 4,
+  "fields": {
+    "product": 4,
+    "batch": 4,
+    "movement_type": "receipt",
+    "quantity": 12,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.191Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 5,
+  "fields": {
+    "product": 6,
+    "batch": 5,
+    "movement_type": "receipt",
+    "quantity": 8,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.193Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 6,
+  "fields": {
+    "product": 6,
+    "batch": 6,
+    "movement_type": "receipt",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "komirnyk2"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.193Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 7,
+  "fields": {
+    "product": 7,
+    "batch": 7,
+    "movement_type": "receipt",
+    "quantity": 3,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.195Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 8,
+  "fields": {
+    "product": 8,
+    "batch": 8,
+    "movement_type": "receipt",
+    "quantity": 7,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.196Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 9,
+  "fields": {
+    "product": 9,
+    "batch": 9,
+    "movement_type": "receipt",
+    "quantity": 15,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.197Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 10,
+  "fields": {
+    "product": 10,
+    "batch": 10,
+    "movement_type": "receipt",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.198Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 11,
+  "fields": {
+    "product": 11,
+    "batch": 11,
+    "movement_type": "receipt",
+    "quantity": 10,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.199Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 12,
+  "fields": {
+    "product": 12,
+    "batch": 12,
+    "movement_type": "receipt",
+    "quantity": 6,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.200Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 13,
+  "fields": {
+    "product": 13,
+    "batch": 13,
+    "movement_type": "receipt",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.201Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 14,
+  "fields": {
+    "product": 15,
+    "batch": 14,
+    "movement_type": "receipt",
+    "quantity": 25,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.203Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 15,
+  "fields": {
+    "product": 15,
+    "batch": 15,
+    "movement_type": "receipt",
+    "quantity": 10,
+    "reason": "",
+    "user": [
+      "komirnyk2"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.204Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 16,
+  "fields": {
+    "product": 16,
+    "batch": 16,
+    "movement_type": "receipt",
+    "quantity": 6,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.205Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 17,
+  "fields": {
+    "product": 17,
+    "batch": 17,
+    "movement_type": "receipt",
+    "quantity": 9,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.206Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 18,
+  "fields": {
+    "product": 18,
+    "batch": 18,
+    "movement_type": "receipt",
+    "quantity": 5,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.208Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 19,
+  "fields": {
+    "product": 19,
+    "batch": 19,
+    "movement_type": "receipt",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.209Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 20,
+  "fields": {
+    "product": 20,
+    "batch": 20,
+    "movement_type": "receipt",
+    "quantity": 50,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.210Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 21,
+  "fields": {
+    "product": 21,
+    "batch": 21,
+    "movement_type": "receipt",
+    "quantity": 100,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:47.211Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 22,
+  "fields": {
+    "product": 2,
+    "batch": 1,
+    "movement_type": "reservation",
+    "quantity": 3,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.337Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 23,
+  "fields": {
+    "product": 20,
+    "batch": 20,
+    "movement_type": "reservation",
+    "quantity": 5,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.339Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 24,
+  "fields": {
+    "product": 6,
+    "batch": 5,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.343Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 25,
+  "fields": {
+    "product": 21,
+    "batch": 21,
+    "movement_type": "reservation",
+    "quantity": 10,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.345Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 26,
+  "fields": {
+    "product": 9,
+    "batch": 9,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.350Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 27,
+  "fields": {
+    "product": 15,
+    "batch": 14,
+    "movement_type": "reservation",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": null,
+    "created_at": "2026-12-10T19:09:59.351Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 28,
+  "fields": {
+    "product": 2,
+    "batch": 1,
+    "movement_type": "reservation",
+    "quantity": 3,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 4,
+    "created_at": "2026-12-10T19:10:04.293Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 29,
+  "fields": {
+    "product": 20,
+    "batch": 20,
+    "movement_type": "reservation",
+    "quantity": 5,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 4,
+    "created_at": "2026-12-10T19:10:04.294Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 30,
+  "fields": {
+    "product": 6,
+    "batch": 5,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 5,
+    "created_at": "2026-12-10T19:10:04.299Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 31,
+  "fields": {
+    "product": 21,
+    "batch": 21,
+    "movement_type": "reservation",
+    "quantity": 10,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 5,
+    "created_at": "2026-12-10T19:10:04.299Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 32,
+  "fields": {
+    "product": 9,
+    "batch": 9,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 6,
+    "created_at": "2026-12-10T19:10:04.305Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 33,
+  "fields": {
+    "product": 15,
+    "batch": 14,
+    "movement_type": "reservation",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 6,
+    "created_at": "2026-12-10T19:10:04.306Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 34,
+  "fields": {
+    "product": 9,
+    "batch": 9,
+    "movement_type": "shipment",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": 6,
+    "created_at": "2026-12-10T19:10:04.313Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 35,
+  "fields": {
+    "product": 15,
+    "batch": 14,
+    "movement_type": "shipment",
+    "quantity": 4,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": 6,
+    "created_at": "2026-12-10T19:10:04.313Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 36,
+  "fields": {
+    "product": 12,
+    "batch": 12,
+    "movement_type": "reservation",
+    "quantity": 1,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 7,
+    "created_at": "2026-12-10T19:10:04.315Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 37,
+  "fields": {
+    "product": 4,
+    "batch": 4,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 7,
+    "created_at": "2026-12-10T19:10:04.316Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 38,
+  "fields": {
+    "product": 12,
+    "batch": 12,
+    "movement_type": "cancellation",
+    "quantity": 1,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 7,
+    "created_at": "2026-12-10T19:10:04.319Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 39,
+  "fields": {
+    "product": 4,
+    "batch": 4,
+    "movement_type": "cancellation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "manager2"
+    ],
+    "order": 7,
+    "created_at": "2026-12-10T19:10:04.320Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 40,
+  "fields": {
+    "product": 13,
+    "batch": 13,
+    "movement_type": "reservation",
+    "quantity": 1,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 8,
+    "created_at": "2026-12-10T19:10:04.323Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 41,
+  "fields": {
+    "product": 18,
+    "batch": 18,
+    "movement_type": "reservation",
+    "quantity": 1,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 8,
+    "created_at": "2026-12-10T19:10:04.324Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 42,
+  "fields": {
+    "product": 17,
+    "batch": 17,
+    "movement_type": "reservation",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "admin"
+    ],
+    "order": 9,
+    "created_at": "2026-12-10T19:10:04.326Z"
+  }
+},
+{
+  "model": "inventory.stockmovement",
+  "pk": 43,
+  "fields": {
+    "product": 17,
+    "batch": 17,
+    "movement_type": "shipment",
+    "quantity": 2,
+    "reason": "",
+    "user": [
+      "komirnyk1"
+    ],
+    "order": 9,
+    "created_at": "2026-12-10T19:10:04.331Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 4,
+  "fields": {
+    "number": "ORD-20261210191004-1",
+    "status": "reserved",
+    "assigned_to": null,
+    "created_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-10T19:10:04.290Z",
+    "updated_at": "2026-12-10T19:10:04.290Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 5,
+  "fields": {
+    "number": "ORD-20261210191004-2",
+    "status": "picking",
+    "assigned_to": null,
+    "created_by": [
+      "manager2"
+    ],
+    "created_at": "2026-12-10T19:10:04.297Z",
+    "updated_at": "2026-12-10T19:10:04.297Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 6,
+  "fields": {
+    "number": "ORD-20261210191004-3",
+    "status": "shipped",
+    "assigned_to": null,
+    "created_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-10T19:10:04.304Z",
+    "updated_at": "2026-12-10T19:10:04.304Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 7,
+  "fields": {
+    "number": "ORD-20261210191004-4",
+    "status": "cancelled",
+    "assigned_to": null,
+    "created_by": [
+      "manager2"
+    ],
+    "created_at": "2026-12-10T19:10:04.314Z",
+    "updated_at": "2026-12-10T19:10:04.314Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 8,
+  "fields": {
+    "number": "ORD-20261210191004-5",
+    "status": "reserved",
+    "assigned_to": null,
+    "created_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-10T19:10:04.322Z",
+    "updated_at": "2026-12-10T19:10:04.322Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 9,
+  "fields": {
+    "number": "ORD-20261210191004-6",
+    "status": "shipped",
+    "assigned_to": null,
+    "created_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-10T19:10:04.325Z",
+    "updated_at": "2026-12-10T19:10:04.325Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 7,
+  "fields": {
+    "order": 4,
+    "product": 2,
+    "quantity_ordered": 3,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 8,
+  "fields": {
+    "order": 4,
+    "product": 20,
+    "quantity_ordered": 5,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 9,
+  "fields": {
+    "order": 5,
+    "product": 6,
+    "quantity_ordered": 2,
+    "quantity_picked": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 10,
+  "fields": {
+    "order": 5,
+    "product": 21,
+    "quantity_ordered": 10,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 11,
+  "fields": {
+    "order": 6,
+    "product": 9,
+    "quantity_ordered": 2,
+    "quantity_picked": 2
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 12,
+  "fields": {
+    "order": 6,
+    "product": 15,
+    "quantity_ordered": 4,
+    "quantity_picked": 4
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 13,
+  "fields": {
+    "order": 7,
+    "product": 12,
+    "quantity_ordered": 1,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 14,
+  "fields": {
+    "order": 7,
+    "product": 4,
+    "quantity_ordered": 2,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 15,
+  "fields": {
+    "order": 8,
+    "product": 13,
+    "quantity_ordered": 1,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 16,
+  "fields": {
+    "order": 8,
+    "product": 18,
+    "quantity_ordered": 1,
+    "quantity_picked": 0
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 17,
+  "fields": {
+    "order": 9,
+    "product": 17,
+    "quantity_ordered": 2,
+    "quantity_picked": 2
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 7,
+  "fields": {
+    "order_item": 7,
+    "batch": 1,
+    "quantity": 3,
+    "created_at": "2026-12-10T19:10:04.293Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 8,
+  "fields": {
+    "order_item": 8,
+    "batch": 20,
+    "quantity": 5,
+    "created_at": "2026-12-10T19:10:04.294Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 9,
+  "fields": {
+    "order_item": 9,
+    "batch": 5,
+    "quantity": 2,
+    "created_at": "2026-12-10T19:10:04.298Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 10,
+  "fields": {
+    "order_item": 10,
+    "batch": 21,
+    "quantity": 10,
+    "created_at": "2026-12-10T19:10:04.299Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 11,
+  "fields": {
+    "order_item": 11,
+    "batch": 9,
+    "quantity": 2,
+    "created_at": "2026-12-10T19:10:04.304Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 12,
+  "fields": {
+    "order_item": 12,
+    "batch": 14,
+    "quantity": 4,
+    "created_at": "2026-12-10T19:10:04.306Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 15,
+  "fields": {
+    "order_item": 15,
+    "batch": 13,
+    "quantity": 1,
+    "created_at": "2026-12-10T19:10:04.323Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 16,
+  "fields": {
+    "order_item": 16,
+    "batch": 18,
+    "quantity": 1,
+    "created_at": "2026-12-10T19:10:04.324Z"
+  }
+},
+{
+  "model": "orders.reservation",
+  "pk": 17,
+  "fields": {
+    "order_item": 17,
+    "batch": 17,
+    "quantity": 2,
+    "created_at": "2026-12-10T19:10:04.326Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 1,
+  "fields": {
+    "product": 19,
+    "alert_type": "low_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.645Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 2,
+  "fields": {
+    "product": 14,
+    "alert_type": "out_of_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.652Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "alert_type": "low_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.654Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 4,
+  "fields": {
+    "product": 10,
+    "alert_type": "low_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.656Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 5,
+  "fields": {
+    "product": 7,
+    "alert_type": "low_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.658Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 6,
+  "fields": {
+    "product": 5,
+    "alert_type": "out_of_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.659Z"
+  }
+},
+{
+  "model": "analytics.alert",
+  "pk": 7,
+  "fields": {
+    "product": 16,
+    "alert_type": "low_stock",
+    "is_read": true,
+    "created_at": "2026-12-10T19:11:06.660Z"
+  }
+}
+]
