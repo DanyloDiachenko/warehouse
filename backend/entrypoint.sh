@@ -29,4 +29,7 @@ if not User.objects.filter(username='storekeeper1').exists():
     print('Storekeeper created')
 "
 
+echo "Loading seed data..."
+python manage.py seed_data
+
 exec "$@"
