@@ -18,14 +18,15 @@ python manage.py migrate --noinput
 echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
-echo "Creating superuser if not exists..."
+echo "Creating default users if not exist..."
 python manage.py shell -c "
 from accounts.models import User
 if not User.objects.filter(username='admin').exists():
     User.objects.create_superuser('admin', 'admin@warehouse.local', 'Admin123!', role='manager')
-    print('Superuser created')
-else:
-    print('Superuser exists')
+    print('Superuser admin created')
+if not User.objects.filter(username='storekeeper1').exists():
+    User.objects.create_user('storekeeper1', 'storekeeper@warehouse.local', 'Store123!', role='storekeeper')
+    print('Storekeeper created')
 "
 
 exec "$@"
