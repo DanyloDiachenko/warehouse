@@ -95,7 +95,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         )
 
     def perform_destroy(self, instance):
-        if instance.movements.exists():
+        if instance.movements.exists() or instance.order_items.exists():
             instance.is_archived = True
             instance.save(update_fields=['is_archived'])
             log_action(

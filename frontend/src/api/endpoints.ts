@@ -21,9 +21,7 @@ export const authApi = {
   me: () => apiClient.get<User>('/auth/me/'),
 
   requestPasswordReset: (email: string) =>
-    apiClient.post<{ detail: string; uid?: string; token?: string }>('/auth/password-reset/', {
-      email,
-    }),
+    apiClient.post<{ detail: string }>('/auth/password-reset/', { email }),
 
   confirmPasswordReset: (payload: { uid: string; token: string; new_password: string }) =>
     apiClient.post<{ detail: string }>('/auth/password-reset-confirm/', payload),

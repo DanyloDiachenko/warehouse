@@ -59,7 +59,6 @@ def get_dashboard_stats():
 
 
 def check_low_stock():
-    """Create alerts for products below min_stock. Idempotent per product."""
     products = (
         Product.objects
         .filter(is_archived=False, min_stock__gt=0)
@@ -87,7 +86,6 @@ def check_low_stock():
 
 
 def generate_stock_report_excel():
-    """Generate Excel report of current stock levels."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
 
@@ -125,7 +123,6 @@ def generate_stock_report_excel():
 
 
 def generate_stock_report_pdf():
-    """Generate PDF report of current stock levels."""
     from weasyprint import HTML
 
     products = (
@@ -167,7 +164,6 @@ def generate_stock_report_pdf():
 
 
 def generate_movements_report_excel(date_from=None, date_to=None):
-    """Generate Excel report of stock movements."""
     from openpyxl import Workbook
     from openpyxl.styles import Font
 
@@ -205,7 +201,6 @@ def generate_movements_report_excel(date_from=None, date_to=None):
 
 
 def generate_movements_report_pdf(date_from=None, date_to=None):
-    """Generate PDF report of stock movements."""
     from django.utils.html import escape
     from weasyprint import HTML
 

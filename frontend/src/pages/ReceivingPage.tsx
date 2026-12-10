@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Camera, CheckCircle2, Minus, Package, Plus, Search, X } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { inventoryApi } from '../api/endpoints';
@@ -9,6 +10,7 @@ import type { Category, Product } from '../types';
 export function ReceivingPage() {
   const { user } = useAuth();
   const isManager = user?.role === 'manager';
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState('');
   const [scannerOpen, setScannerOpen] = useState(false);
@@ -43,8 +45,10 @@ export function ReceivingPage() {
   }, [isManager]);
 
   const lookupCode = useCallback(async (raw: string) => {
-    const code = raw.trim();
+    let code = raw.trim();
     if (!code) return;
+    const urlMatch = code.match(/\/product\/([^/?#]+)/);
+    if (urlMatch) code = decodeURIComponent(urlMatch[1]);
     setError(null);
     setSuccess(null);
     setNotFoundCode(null);
@@ -74,6 +78,15 @@ export function ReceivingPage() {
       setSearching(false);
     }
   }, []);
+
+  useEffect(() => {
+    const sku = searchParams.get('sku');
+    if (sku) {
+      setQuery(sku);
+      lookupCode(sku);
+      setSearchParams({}, { replace: true });
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

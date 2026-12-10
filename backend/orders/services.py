@@ -14,7 +14,6 @@ class ReservationError(Exception):
 
 
 def create_order(items_data, user, request=None, assigned_to_id=None):
-    """Create order and attempt FIFO reservation for all items."""
     with transaction.atomic():
         order = Order.objects.create(created_by=user, assigned_to_id=assigned_to_id)
         shortage = False
@@ -53,7 +52,6 @@ def create_order(items_data, user, request=None, assigned_to_id=None):
 
 
 def _reserve_fifo(order_item, quantity, user, order):
-    """Reserve stock FIFO from oldest batches. Returns quantity actually reserved."""
     batches = (
         Batch.objects
         .filter(product=order_item.product, quantity_available__gt=0)
@@ -85,7 +83,6 @@ def _reserve_fifo(order_item, quantity, user, order):
 
 
 def pick_item(order_item, quantity, user, request=None):
-    """Mark quantity as picked for an order item."""
     with transaction.atomic():
         oi = OrderItem.objects.select_for_update().get(pk=order_item.pk)
         max_pickable = oi.quantity_ordered - oi.quantity_picked
@@ -125,7 +122,6 @@ def pick_item(order_item, quantity, user, request=None):
 
 
 def ship_order(order, user, request=None):
-    """Ship order: convert reservations to shipments."""
     with transaction.atomic():
         order = Order.objects.select_for_update().get(pk=order.pk)
         if order.status != Order.Status.READY:
@@ -160,7 +156,6 @@ def ship_order(order, user, request=None):
 
 
 def cancel_order(order, user, request=None):
-    """Cancel order: release all reservations back to batches."""
     with transaction.atomic():
         order = Order.objects.select_for_update().get(pk=order.pk)
         if order.status in (Order.Status.SHIPPED, Order.Status.CANCELLED):
@@ -198,7 +193,6 @@ def cancel_order(order, user, request=None):
 
 
 def assign_order(order, assigned_to_id, user, request=None):
-    """Assign order picking list to a storekeeper."""
     with transaction.atomic():
         order = Order.objects.select_for_update().get(pk=order.pk)
         order.assigned_to_id = assigned_to_id

@@ -15,11 +15,8 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const [resetMode, setResetMode] = useState<'none' | 'request' | 'confirm'>('none');
+  const [resetMode, setResetMode] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
-  const [resetUid, setResetUid] = useState('');
-  const [resetToken, setResetToken] = useState('');
-  const [newPassword, setNewPassword] = useState('');
   const [resetInfo, setResetInfo] = useState<string | null>(null);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -43,33 +40,7 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       const res = await authApi.requestPasswordReset(resetEmail.trim());
-      if (res.data.uid && res.data.token) {
-        setResetUid(res.data.uid);
-        setResetToken(res.data.token);
-      }
       setResetInfo(res.data.detail);
-      setResetMode('confirm');
-    } catch (err) {
-      setError(extractErrorMessage(err));
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleResetConfirm = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setResetInfo(null);
-    setSubmitting(true);
-    try {
-      const res = await authApi.confirmPasswordReset({
-        uid: resetUid.trim(),
-        token: resetToken.trim(),
-        new_password: newPassword,
-      });
-      setResetInfo(res.data.detail);
-      setResetMode('none');
-      setPassword('');
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -112,7 +83,7 @@ export function LoginPage() {
           </div>
         )}
 
-        {resetMode === 'none' && (
+        {!resetMode && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Логін</label>
@@ -162,7 +133,7 @@ export function LoginPage() {
                 onClick={() => {
                   setError(null);
                   setResetInfo(null);
-                  setResetMode('request');
+                  setResetMode(true);
                 }}
                 className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline"
               >
@@ -173,7 +144,7 @@ export function LoginPage() {
           </form>
         )}
 
-        {resetMode === 'request' && (
+        {resetMode && (
           <form onSubmit={handleResetRequest} className="space-y-4">
             <h2 className="text-base font-semibold text-slate-800">Відновлення пароля</h2>
             <div>
@@ -190,7 +161,7 @@ export function LoginPage() {
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => setResetMode('none')}
+                onClick={() => { setResetMode(false); setResetInfo(null); }}
                 className="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Назад
@@ -206,59 +177,6 @@ export function LoginPage() {
           </form>
         )}
 
-        {resetMode === 'confirm' && (
-          <form onSubmit={handleResetConfirm} className="space-y-3">
-            <h2 className="text-base font-semibold text-slate-800">Встановлення нового пароля</h2>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">UID</label>
-              <input
-                type="text"
-                required
-                value={resetUid}
-                onChange={(e) => setResetUid(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Token</label>
-              <input
-                type="text"
-                required
-                value={resetToken}
-                onChange={(e) => setResetToken(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
-                Новий пароль (мін. 8 символів, літери та цифри)
-              </label>
-              <input
-                type="password"
-                required
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="flex gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setResetMode('none')}
-                className="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Скасувати
-              </button>
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex-1 rounded-lg bg-[#1d4b8f] py-2 text-sm font-semibold text-white hover:bg-[#173d75] disabled:opacity-50"
-              >
-                Змінити пароль
-              </button>
-            </div>
-          </form>
-        )}
         </div>
       </div>
     </div>

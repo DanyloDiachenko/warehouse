@@ -1,10 +1,11 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AuditLogPage } from './pages/AuditLogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { OrderDetailPage } from './pages/OrderDetailPage';
 import { OrdersPage } from './pages/OrdersPage';
 import { ProductsPage } from './pages/ProductsPage';
@@ -41,6 +42,11 @@ function ProtectedRoute({
   return <Layout>{children}</Layout>;
 }
 
+function ProductRedirect() {
+  const { sku } = useParams<{ sku: string }>();
+  return <Navigate to={`/receiving?sku=${encodeURIComponent(sku ?? '')}`} replace />;
+}
+
 function DefaultRedirect() {
   const { user, isLoading } = useAuth();
   if (isLoading) {
@@ -60,6 +66,8 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/reset-password/:uid/:token" element={<ResetPasswordPage />} />
+          <Route path="/product/:sku" element={<ProductRedirect />} />
 
           <Route
             path="/dashboard"

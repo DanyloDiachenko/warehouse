@@ -78,7 +78,7 @@ class LogoutView(APIView):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
-@extend_schema(tags=['Auth'], summary='Запит скидання пароля', description='Генерує uid + token для скидання.')
+@extend_schema(tags=['Auth'], summary='Запит скидання пароля', description='Надсилає email з посиланням для скидання.')
 class PasswordResetRequestView(generics.GenericAPIView):
     serializer_class = PasswordResetRequestSerializer
     permission_classes = [AllowAny]
@@ -91,20 +91,22 @@ class PasswordResetRequestView(generics.GenericAPIView):
             user = User.objects.get(email=email)
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
+            reset_link = f'{settings.FRONTEND_URL}/reset-password/{uid}/{token}'
             send_mail(
                 subject='Відновлення пароля — WMS Склад',
-                message=f'Для відновлення пароля використайте uid={uid} та token={token}',
-                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@warehouse.local'),
+                message=(
+                    f'Вітаємо, {user.first_name or user.username}!\n\n'
+                    f'Для відновлення пароля перейдіть за посиланням:\n{reset_link}\n\n'
+                    f'Посилання дійсне протягом обмеженого часу.\n'
+                    f'Якщо ви не запитували скидання пароля, проігноруйте цей лист.'
+                ),
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[user.email],
-                fail_silently=True,
+                fail_silently=False,
             )
-            payload = {'detail': 'Інструкції надіслано на email.'}
-            if settings.DEBUG:
-                payload['uid'] = uid
-                payload['token'] = token
-            return Response(payload)
         except User.DoesNotExist:
-            return Response({'detail': 'Інструкції надіслано на email.'})
+            pass
+        return Response({'detail': 'Якщо обліковий запис існує, інструкції надіслано на email.'})
 
 
 @extend_schema(tags=['Auth'], summary='Підтвердження скидання пароля', description='Встановлює новий пароль за uid + token.')
