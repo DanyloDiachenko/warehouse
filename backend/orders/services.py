@@ -3,6 +3,7 @@ from django.db.models import F
 
 from accounts.models import AuditLog
 from accounts.services import get_client_ip, log_action
+from config.broadcast import broadcast_order_update
 from inventory.models import Batch, StockMovement
 
 from .models import Order, OrderItem, Reservation
@@ -45,7 +46,10 @@ def create_order(items_data, user, request=None):
             details={'number': order.number, 'status': order.status, 'items': len(items_data)},
             ip_address=ip,
         )
-        return order
+    broadcast_order_update('order_created', order.pk, {
+        'number': order.number, 'status': order.status,
+    })
+    return order
 
 
 def _reserve_fifo(order_item, quantity, user, order):
@@ -115,6 +119,9 @@ def pick_item(order_item, quantity, user, request=None):
             details={'order': order.number, 'quantity': quantity},
             ip_address=ip,
         )
+    broadcast_order_update('item_picked', order.pk, {
+        'number': order.number, 'status': order.status,
+    })
 
 
 def ship_order(order, user, request=None):
@@ -147,6 +154,9 @@ def ship_order(order, user, request=None):
             details={'number': order.number},
             ip_address=ip,
         )
+    broadcast_order_update('order_shipped', order.pk, {
+        'number': order.number, 'status': 'shipped',
+    })
 
 
 def cancel_order(order, user, request=None):
@@ -182,3 +192,6 @@ def cancel_order(order, user, request=None):
             details={'number': order.number, 'new_status': 'cancelled'},
             ip_address=ip,
         )
+    broadcast_order_update('order_cancelled', order.pk, {
+        'number': order.number, 'status': 'cancelled',
+    })

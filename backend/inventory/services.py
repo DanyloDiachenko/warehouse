@@ -1,6 +1,8 @@
 from django.db import transaction
 from django.db.models import F
 
+from config.broadcast import broadcast_inventory_update
+
 from .models import Batch, Product, StockMovement
 
 
@@ -23,7 +25,10 @@ def receive_stock(product, quantity, user):
             quantity=quantity,
             user=user,
         )
-        return batch
+    broadcast_inventory_update('stock_received', product.pk, {
+        'product_name': product.name, 'quantity': quantity,
+    })
+    return batch
 
 
 def write_off_stock(product, quantity, reason, user):
@@ -55,3 +60,6 @@ def write_off_stock(product, quantity, reason, user):
                 user=user,
             )
             remaining -= take
+    broadcast_inventory_update('stock_written_off', product.pk, {
+        'product_name': product.name, 'quantity': quantity,
+    })

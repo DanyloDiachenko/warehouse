@@ -5,6 +5,7 @@ from django.db.models import Count, F, Sum
 from django.utils import timezone
 
 from analytics.models import Alert
+from config.broadcast import broadcast_alert
 from inventory.models import Batch, Product, StockMovement
 from orders.models import Order
 
@@ -78,6 +79,9 @@ def check_low_stock():
         ).exists()
         if not exists:
             Alert.objects.create(product=p, alert_type=alert_type)
+            broadcast_alert(alert_type, p.pk, {
+                'product_name': p.name, 'available': avail, 'min_stock': p.min_stock,
+            })
             created += 1
     return created
 
