@@ -29,7 +29,7 @@ services:
     build: ./backend
     environment:
       - DJANGO_ENV=dev
-      - SECRET_KEY=docker-dev-secret-key
+      - SECRET_KEY=docker-dev-secret-key-change-in-production
       - DB_NAME=warehouse
       - DB_USER=warehouse_user
       - DB_PASSWORD=danil11122
@@ -48,16 +48,14 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ./backend:/app
-    command: >
-      sh -c "python manage.py migrate &&
-             daphne -b 0.0.0.0 -p 8000 config.asgi:application"
+      - static_files:/app/staticfiles
+      - media_files:/app/media
 
   celery:
     build: ./backend
     environment:
       - DJANGO_ENV=dev
-      - SECRET_KEY=docker-dev-secret-key
+      - SECRET_KEY=docker-dev-secret-key-change-in-production
       - DB_NAME=warehouse
       - DB_USER=warehouse_user
       - DB_PASSWORD=danil11122
@@ -71,8 +69,7 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
+    entrypoint: []
     command: celery -A config worker -l info
 
   nginx:
@@ -81,9 +78,12 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
-      - ./backend/staticfiles:/static
+      - static_files:/static
+      - media_files:/media
     depends_on:
       - web
 
 volumes:
   postgres_data:
+  static_files:
+  media_files:
