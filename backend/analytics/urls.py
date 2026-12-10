@@ -7,6 +7,7 @@ from .views import (
     CheckLowStockView,
     DashboardView,
     MovementsReportExcelView,
+    MovementsReportPDFView,
     StockReportExcelView,
     StockReportPDFView,
 )
@@ -20,4 +21,5 @@ urlpatterns = [
     path('reports/stock/excel/', StockReportExcelView.as_view(), name='stock_report_excel'),
     path('reports/stock/pdf/', StockReportPDFView.as_view(), name='stock_report_pdf'),
     path('reports/movements/excel/', MovementsReportExcelView.as_view(), name='movements_report_excel'),
+    path('reports/movements/pdf/', MovementsReportPDFView.as_view(), name='movements_report_pdf'),
 ]

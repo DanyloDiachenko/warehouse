@@ -1,10 +1,9 @@
-from .base import *  # noqa: F401, F403
+from .base import *
 
 DEBUG = True
 
 CORS_ALLOW_ALL_ORIGINS = True
 
-# SQLite fallback for local dev without Docker
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',

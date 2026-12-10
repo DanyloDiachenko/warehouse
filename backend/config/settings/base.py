@@ -16,7 +16,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Third-party
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
@@ -24,7 +23,7 @@ INSTALLED_APPS = [
     'django_filters',
     'channels',
     'axes',
-    # Local
+    'drf_spectacular',
     'accounts',
     'inventory',
     'orders',
@@ -64,7 +63,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
-# --- Database ---
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -79,7 +77,6 @@ DATABASES = {
     }
 }
 
-# --- Auth ---
 AUTH_USER_MODEL = 'accounts.User'
 
 AUTHENTICATION_BACKENDS = [
@@ -101,7 +98,6 @@ PASSWORD_HASHERS = [
     'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
 ]
 
-# --- JWT ---
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
@@ -110,7 +106,6 @@ SIMPLE_JWT = {
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
 
-# --- DRF ---
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -135,15 +130,34 @@ REST_FRAMEWORK = {
         'user': '120/min',
         'login': '5/min',
     },
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'EXCEPTION_HANDLER': 'accounts.exceptions.custom_exception_handler',
 }
 
-# --- Axes (brute-force protection) ---
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Warehouse Management API',
+    'DESCRIPTION': 'REST API для веб-застосунку підтримки роботи складу',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SCHEMA_PATH_PREFIX': '/api/',
+    'TAGS': [
+        {'name': 'Auth', 'description': 'Автентифікація (JWT)'},
+        {'name': 'Users', 'description': 'Управління користувачами (менеджер)'},
+        {'name': 'Audit', 'description': 'Журнал аудиту'},
+        {'name': 'Categories', 'description': 'Категорії товарів'},
+        {'name': 'Products', 'description': 'Товари'},
+        {'name': 'Stock', 'description': 'Приймання, списання, рух товарів'},
+        {'name': 'Orders', 'description': 'Замовлення та FIFO-резервування'},
+        {'name': 'Analytics', 'description': 'Дашборд, звіти, сповіщення'},
+    ],
+}
+
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=15)
 AXES_LOCKOUT_PARAMETERS = ['username', 'ip_address']
 AXES_RESET_ON_SUCCESS = True
 
-# --- Channels (WebSocket) ---
 CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
@@ -153,26 +167,30 @@ CHANNEL_LAYERS = {
     },
 }
 
-# --- Celery ---
 CELERY_BROKER_URL = config('CELERY_BROKER_URL', default='redis://localhost:6379/1')
 CELERY_RESULT_BACKEND = config('CELERY_RESULT_BACKEND', default='redis://localhost:6379/2')
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
+CELERY_BEAT_SCHEDULE = {
+    'check-low-stock-hourly': {
+        'task': 'analytics.tasks.check_low_stock_task',
+        'schedule': 3600.0,
+    },
+}
 
-# --- CORS ---
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@warehouse.local')
+
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
     default='http://localhost:3000',
     cast=Csv(),
 )
 
-# --- i18n ---
 LANGUAGE_CODE = 'uk'
 TIME_ZONE = 'Europe/Kyiv'
 USE_I18N = True
 USE_TZ = True
 
-# --- Static / Media ---
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
@@ -180,7 +198,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# --- Security headers ---
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'

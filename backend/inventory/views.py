@@ -1,5 +1,6 @@
 from django.db.models import Sum
-from rest_framework import status, viewsets
+from drf_spectacular.utils import extend_schema, extend_schema_view, inline_serializer, OpenApiParameter
+from rest_framework import serializers as s, status, viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -22,6 +23,14 @@ from .serializers import (
 from .services import InsufficientStockError, receive_stock, write_off_stock
 
 
+@extend_schema_view(
+    list=extend_schema(tags=['Categories'], summary='Список категорій'),
+    create=extend_schema(tags=['Categories'], summary='Створити категорію'),
+    retrieve=extend_schema(tags=['Categories'], summary='Деталі категорії'),
+    update=extend_schema(tags=['Categories'], summary='Оновити категорію'),
+    partial_update=extend_schema(tags=['Categories'], summary='Часткове оновлення'),
+    destroy=extend_schema(tags=['Categories'], summary='Видалити категорію'),
+)
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
@@ -29,6 +38,14 @@ class CategoryViewSet(viewsets.ModelViewSet):
     search_fields = ['name']
 
 
+@extend_schema_view(
+    list=extend_schema(tags=['Products'], summary='Список товарів', description='Фільтри: ?category=&is_archived='),
+    create=extend_schema(tags=['Products'], summary='Створити товар (менеджер)'),
+    retrieve=extend_schema(tags=['Products'], summary='Деталі товару з партіями'),
+    update=extend_schema(tags=['Products'], summary='Оновити товар (менеджер)'),
+    partial_update=extend_schema(tags=['Products'], summary='Часткове оновлення'),
+    destroy=extend_schema(tags=['Products'], summary='Архівувати/видалити товар (менеджер)'),
+)
 class ProductViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
     search_fields = ['name', 'sku', 'barcode']
@@ -92,6 +109,7 @@ class ProductViewSet(viewsets.ModelViewSet):
             instance.delete()
 
 
+@extend_schema(tags=['Stock'], summary='Пошук за штрих-кодом', description='POST {"barcode": "..."} → товар або 404.', request=BarcodeLookupSerializer, responses=ProductDetailSerializer)
 class BarcodeLookupView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -114,6 +132,11 @@ class BarcodeLookupView(APIView):
             )
 
 
+@extend_schema(
+    tags=['Stock'], summary='Приймання товару', description='Створює нову партію (batch) та рух "receipt".',
+    request=ReceiveStockSerializer,
+    responses=inline_serializer('ReceiveResponse', fields={'detail': s.CharField(), 'batch_id': s.IntegerField(), 'quantity': s.IntegerField()}),
+)
 class ReceiveStockView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -137,6 +160,11 @@ class ReceiveStockView(APIView):
         )
 
 
+@extend_schema(
+    tags=['Stock'], summary='Списання товару (менеджер)', description='FIFO-списання з найстаріших партій.',
+    request=WriteOffSerializer,
+    responses=inline_serializer('WriteOffResponse', fields={'detail': s.CharField()}),
+)
 class WriteOffView(APIView):
     permission_classes = [IsAuthenticated, IsManager]
 
@@ -161,6 +189,17 @@ class WriteOffView(APIView):
         return Response({'detail': 'Товар списано.'})
 
 
+@extend_schema(
+    tags=['Stock'],
+    summary='Історія руху товарів (менеджер)',
+    parameters=[
+        OpenApiParameter('product', int, description='ID товару'),
+        OpenApiParameter('type', str, description='Тип руху (receipt, reservation, shipment, write_off, cancellation)'),
+        OpenApiParameter('from', str, description='Дата від'),
+        OpenApiParameter('to', str, description='Дата до'),
+    ],
+    responses=StockMovementSerializer(many=True),
+)
 class StockMovementListView(APIView):
     permission_classes = [IsAuthenticated, IsManager]
 

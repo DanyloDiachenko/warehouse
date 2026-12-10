@@ -1,7 +1,10 @@
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
+from django.core.mail import send_mail
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from drf_spectacular.utils import extend_schema, extend_schema_view, OpenApiParameter
 from rest_framework import generics, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -28,6 +31,7 @@ from .services import get_client_ip, log_action
 User = get_user_model()
 
 
+@extend_schema(tags=['Auth'], summary='Вхід (JWT)', description='Повертає access + refresh токени. Throttle: 5/хв.')
 class LoginView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
     permission_classes = [AllowAny]
@@ -50,6 +54,11 @@ class LoginView(TokenObtainPairView):
         return response
 
 
+@extend_schema(
+    tags=['Auth'], summary='Вихід', description='Додає refresh токен у чорний список.',
+    request={'application/json': {'type': 'object', 'properties': {'refresh': {'type': 'string'}}}},
+    responses={205: None},
+)
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -69,6 +78,7 @@ class LogoutView(APIView):
             return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
+@extend_schema(tags=['Auth'], summary='Запит скидання пароля', description='Генерує uid + token для скидання.')
 class PasswordResetRequestView(generics.GenericAPIView):
     serializer_class = PasswordResetRequestSerializer
     permission_classes = [AllowAny]
@@ -81,18 +91,23 @@ class PasswordResetRequestView(generics.GenericAPIView):
             user = User.objects.get(email=email)
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
-            # In production: send email with reset link containing uid+token
-            # For dev: return in response
-            return Response({
-                'detail': 'Інструкції надіслано на email.',
-                'uid': uid,
-                'token': token,
-            })
+            send_mail(
+                subject='Відновлення пароля — WMS Склад',
+                message=f'Для відновлення пароля використайте uid={uid} та token={token}',
+                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@warehouse.local'),
+                recipient_list=[user.email],
+                fail_silently=True,
+            )
+            payload = {'detail': 'Інструкції надіслано на email.'}
+            if settings.DEBUG:
+                payload['uid'] = uid
+                payload['token'] = token
+            return Response(payload)
         except User.DoesNotExist:
-            # Same response to prevent user enumeration
             return Response({'detail': 'Інструкції надіслано на email.'})
 
 
+@extend_schema(tags=['Auth'], summary='Підтвердження скидання пароля', description='Встановлює новий пароль за uid + token.')
 class PasswordResetConfirmView(generics.GenericAPIView):
     serializer_class = PasswordResetConfirmSerializer
     permission_classes = [AllowAny]
@@ -125,6 +140,7 @@ class PasswordResetConfirmView(generics.GenericAPIView):
         return Response({'detail': 'Пароль успішно змінено.'})
 
 
+@extend_schema(tags=['Auth'], summary='Поточний користувач', description='Повертає профіль авторизованого користувача.', responses=UserSerializer)
 class MeView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -133,9 +149,20 @@ class MeView(APIView):
         return Response(serializer.data)
 
 
+@extend_schema_view(
+    list=extend_schema(tags=['Users'], summary='Список користувачів'),
+    create=extend_schema(tags=['Users'], summary='Створити користувача'),
+    retrieve=extend_schema(tags=['Users'], summary='Деталі користувача'),
+    update=extend_schema(tags=['Users'], summary='Оновити користувача'),
+    partial_update=extend_schema(tags=['Users'], summary='Часткове оновлення'),
+    destroy=extend_schema(tags=['Users'], summary='Видалення (заборонено)'),
+    reset_password=extend_schema(tags=['Users'], summary='Скинути пароль користувача'),
+)
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all().order_by('-date_joined')
     permission_classes = [IsAuthenticated, IsManager]
+    search_fields = ['username', 'first_name', 'last_name', 'email']
+    filterset_fields = ['role', 'is_active']
 
     def get_serializer_class(self):
         if self.action == 'create':
@@ -198,6 +225,17 @@ class UserViewSet(viewsets.ModelViewSet):
         return Response({'detail': 'Пароль скинуто.'})
 
 
+@extend_schema(
+    tags=['Audit'],
+    summary='Журнал аудиту',
+    description='Фільтрація: ?user=&action=&from=&to=',
+    parameters=[
+        OpenApiParameter('user', int, description='ID користувача'),
+        OpenApiParameter('action', str, description='Тип дії'),
+        OpenApiParameter('from', str, description='Дата від (ISO 8601)'),
+        OpenApiParameter('to', str, description='Дата до (ISO 8601)'),
+    ],
+)
 class AuditLogListView(generics.ListAPIView):
     serializer_class = AuditLogSerializer
     permission_classes = [IsAuthenticated, IsManager]

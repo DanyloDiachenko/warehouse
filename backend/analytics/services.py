@@ -202,3 +202,52 @@ def generate_movements_report_excel(date_from=None, date_to=None):
     wb.save(buf)
     buf.seek(0)
     return buf
+
+
+def generate_movements_report_pdf(date_from=None, date_to=None):
+    """Generate PDF report of stock movements."""
+    from django.utils.html import escape
+    from weasyprint import HTML
+
+    qs = StockMovement.objects.select_related('product', 'user').order_by('-created_at')
+    if date_from:
+        qs = qs.filter(created_at__gte=date_from)
+    if date_to:
+        qs = qs.filter(created_at__lte=date_to)
+
+    rows = ''
+    for m in qs[:2000]:
+        rows += (
+            f'<tr>'
+            f'<td>{m.created_at.strftime("%Y-%m-%d %H:%M")}</td>'
+            f'<td>{escape(m.product.name)}</td>'
+            f'<td>{escape(m.product.sku)}</td>'
+            f'<td>{escape(m.get_movement_type_display())}</td>'
+            f'<td>{m.quantity}</td>'
+            f'<td>{escape(m.user.username) if m.user else "—"}</td>'
+            f'<td>{escape(m.reason or "—")}</td>'
+            f'</tr>'
+        )
+
+    now = timezone.now().strftime('%Y-%m-%d %H:%M')
+    period = f'{date_from or "початок"} — {date_to or "зараз"}'
+    html_content = f'''<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+    body {{ font-family: sans-serif; font-size: 11px; }}
+    h1 {{ font-size: 17px; }}
+    table {{ border-collapse: collapse; width: 100%; }}
+    th, td {{ border: 1px solid #ccc; padding: 5px 7px; text-align: left; }}
+    th {{ background: #f0f0f0; font-weight: bold; }}
+</style></head><body>
+<h1>Звіт: Рух товарів</h1>
+<p>Період: {escape(period)} | Сформовано: {now}</p>
+<table>
+<tr><th>Дата</th><th>Товар</th><th>SKU</th><th>Тип</th><th>Кількість</th><th>Користувач</th><th>Причина</th></tr>
+{rows}
+</table></body></html>'''
+
+    buf = io.BytesIO()
+    HTML(string=html_content).write_pdf(buf)
+    buf.seek(0)
+    return buf

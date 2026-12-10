@@ -72,6 +72,48 @@ services:
     entrypoint: []
     command: celery -A config worker -l info
 
+  celery-beat:
+    build: ./backend
+    environment:
+      - DJANGO_ENV=dev
+      - SECRET_KEY=docker-dev-secret-key-change-in-production
+      - DB_NAME=warehouse
+      - DB_USER=warehouse_user
+      - DB_PASSWORD=danil11122
+      - DB_HOST=db
+      - DB_PORT=5432
+      - REDIS_HOST=redis
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    entrypoint: []
+    command: celery -A config beat -l info
+
+  db-backup:
+    image: postgres:16-alpine
+    environment:
+      - PGHOST=db
+      - PGUSER=warehouse_user
+      - PGPASSWORD=danil11122
+      - PGDATABASE=warehouse
+    volumes:
+      - db_backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -Fc -f "/backups/warehouse_$$(date +%Y%m%d_%H%M%S).dump"
+          ls -1t /backups/warehouse_*.dump | tail -n +8 | xargs -r rm -f
+          sleep 86400
+        done
+
   nginx:
     image: nginx:alpine
     ports:
@@ -87,3 +129,4 @@ volumes:
   postgres_data:
   static_files:
   media_files:
+  db_backups:

@@ -1,4 +1,4 @@
-from .base import *  # noqa: F401, F403
+from .base import *
 
 DEBUG = False
 
@@ -14,16 +14,14 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'
 
-# --- CSP (Content Security Policy) ---
 CSP_DEFAULT_SRC = ("'self'",)
 CSP_SCRIPT_SRC = ("'self'",)
 CSP_STYLE_SRC = ("'self'", "'unsafe-inline'")
 CSP_IMG_SRC = ("'self'", "data:")
 CSP_FONT_SRC = ("'self'",)
-CSP_CONNECT_SRC = ("'self'",)
+CSP_CONNECT_SRC = ("'self'", "ws:", "wss:")
 CSP_FRAME_ANCESTORS = ("'none'",)
 
-# --- Additional security ---
 SESSION_COOKIE_AGE = 3600
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'

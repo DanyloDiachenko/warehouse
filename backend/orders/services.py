@@ -13,10 +13,10 @@ class ReservationError(Exception):
     pass
 
 
-def create_order(items_data, user, request=None):
+def create_order(items_data, user, request=None, assigned_to_id=None):
     """Create order and attempt FIFO reservation for all items."""
     with transaction.atomic():
-        order = Order.objects.create(created_by=user)
+        order = Order.objects.create(created_by=user, assigned_to_id=assigned_to_id)
         shortage = False
 
         for item_data in items_data:
@@ -195,3 +195,25 @@ def cancel_order(order, user, request=None):
     broadcast_order_update('order_cancelled', order.pk, {
         'number': order.number, 'status': 'cancelled',
     })
+
+
+def assign_order(order, assigned_to_id, user, request=None):
+    """Assign order picking list to a storekeeper."""
+    with transaction.atomic():
+        order = Order.objects.select_for_update().get(pk=order.pk)
+        order.assigned_to_id = assigned_to_id
+        order.save(update_fields=['assigned_to', 'updated_at'])
+
+        ip = get_client_ip(request) if request else ''
+        log_action(
+            user=user,
+            action=AuditLog.Action.ORDER_STATUS_CHANGED,
+            entity_type='Order',
+            entity_id=order.pk,
+            details={'number': order.number, 'assigned_to': assigned_to_id},
+            ip_address=ip,
+        )
+    broadcast_order_update('order_assigned', order.pk, {
+        'number': order.number, 'assigned_to': assigned_to_id,
+    })
+    return order
